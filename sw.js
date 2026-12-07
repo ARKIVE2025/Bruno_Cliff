@@ -1,5 +1,5 @@
-// Work HUD offline shell — managed by Bruno
-const CACHE = 'work-hud-v1';
+// Big Boss work HUD offline shell
+const CACHE = 'big-boss-hud-v2';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon.svg'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));

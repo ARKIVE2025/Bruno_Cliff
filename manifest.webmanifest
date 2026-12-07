@@ -1,7 +1,7 @@
 {
-  "name": "Stark Work Interface",
-  "short_name": "Work HUD",
-  "description": "Bruno-managed HUD: repos, projects, decisions, quick links.",
+  "name": "Big Boss Work Interface",
+  "short_name": "Big Boss",
+  "description": "Your day-to-day HUD: repos, projects, health, quick links.",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",

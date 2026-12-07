@@ -1,8 +1,8 @@
-# STARK // Work Interface — Command Deck
+# BIG BOSS // Work Interface — Command Deck
 
-A Bruno-managed HUD for managing ARKIVE2025's repos and projects, managed by Bruno (Muse), the owner's AI partner.
+D.L.'s personal day-to-day HUD for ARKIVE2025's repos and projects, plus daily health (mental + physical) and a Today panel. Managed by Cliff (Muse).
 
-- `index.html` — the HUD (single file; the `bruno-state` JSON block inside is the machine-readable source of truth)
+- `index.html` — the HUD (single file; the `hud-state` JSON block inside is the machine-readable source of truth)
 - `manifest.webmanifest`, `sw.js`, `icon.svg` — PWA install + offline shell
 
 Live via GitHub Pages. Installable on mobile from the live URL.
