@@ -1,10 +1,10 @@
 <!doctype html>
 <!--
-  STARK // Work Interface — Command Deck
-  Managed by Bruno (Muse), the owner's AI partner.
-  Bruno connectivity: the <script id="bruno-state"> JSON block near the end of
-  this file is the machine-readable source of truth for repos, projects,
-  decisions, and watches. When updating this HUD, edit that block AND the
+  BIG BOSS // Work Interface — Command Deck
+  D.L.'s personal day-to-day HUD. Managed by Cliff (Muse).
+  The <script id="hud-state"> JSON block near the end of
+  this file is the machine-readable source of truth for repos and projects.
+  When updating this HUD, edit that block AND the
   matching visible cards, bump "version", and refresh "lastSynced".
   Repo: ARKIVE2025/Bruno_Cliff (public). Live via GitHub Pages.
 -->
@@ -17,11 +17,11 @@
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<meta name="apple-mobile-web-app-title" content="Stark Work HUD" />
+<meta name="apple-mobile-web-app-title" content="Big Boss HUD" />
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="icon" type="image/svg+xml" href="icon.svg" />
 <link rel="apple-touch-icon" href="icon.svg" />
-<title>STARK // Work Interface — Command Deck</title>
+<title>BIG BOSS // Work Interface — Command Deck</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
@@ -449,7 +449,7 @@
     min-height:1.2em; padding:0 4px; opacity:0; transition:opacity .3s;
   }
   .cmd-response.show{ opacity:1; }
-  .cmd-response .bruno{ color:var(--gold); }
+  .cmd-response .boss{ color:var(--gold); }
 
   /* ============ DATA TICKER ============ */
   .ticker{
@@ -502,7 +502,7 @@
       </g>
     </svg>
   </div>
-  <div class="boot-title">STARK // WORK INTERFACE</div>
+  <div class="boot-title">BIG BOSS // WORK INTERFACE</div>
   <div class="boot-log" id="bootLog"></div>
   <button class="boot-skip" id="bootSkip" type="button">▷ Skip Boot Sequence</button>
 </div>
@@ -543,9 +543,9 @@
       </svg>
     </div>
     <div class="title-block">
-      <p class="sys-line">STARK WORK INTERFACE // COMMAND DECK <span class="blink">●</span> J.A.R.V.I.S. BRUNO ONLINE</p>
-      <h1>WORK <span class="accent">INTERFACE</span> <span class="gold">//</span> <span class="gold">STARK</span></h1>
-      <p class="subtitle">Every repo, every project, one holographic command surface. Bruno manages the tools — you steer the lab.</p>
+      <p class="sys-line">BIG BOSS WORK INTERFACE // COMMAND DECK <span class="blink">●</span> ONLINE</p>
+      <h1>WORK <span class="accent">INTERFACE</span> <span class="gold">//</span> <span class="gold">BIG BOSS</span></h1>
+      <p class="subtitle">Your repos, your projects, your day — one command surface.</p>
     </div>
     <div class="clock-block">
       <div class="clock" id="clock">--:--:--</div>
@@ -555,7 +555,7 @@
         <span class="chip">Reactor <b>Nominal</b></span>
         <span class="chip">GitHub <b>ARKIVE2025</b></span>
         <span class="chip gold">12 Repos · 6 Projects</span>
-        <span class="chip red">4 Decisions Open</span>
+        <span class="chip red">Daily HUD</span>
       </div>
     </div>
   </header>
@@ -594,59 +594,69 @@
       <div class="panel">
         <div class="p-head"><h3>Audio Spectrum</h3><span class="tag">LIVE</span></div>
         <div class="waveform" id="waveform" aria-hidden="true"></div>
-        <p style="margin:6px 0 0;font-size:.74rem;color:var(--ink-faint);font-family:'Share Tech Mono',monospace;letter-spacing:.1em;">VOICE CHANNEL · BRUNO ACTIVE</p>
+        <p style="margin:6px 0 0;font-size:.74rem;color:var(--ink-faint);font-family:'Share Tech Mono',monospace;letter-spacing:.1em;">VOICE CHANNEL · BIG BOSS ACTIVE</p>
       </div>
     </div>
 
     <!-- ============ CENTER COLUMN ============ -->
     <div class="center-col">
 
-      <!-- BRUNO + DECISIONS -->
-      <section aria-label="Bruno AI core and open decisions">
+      <!-- HEALTH + TODAY -->
+      <section aria-label="Health and today">
         <div class="grid-2" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
           <div class="panel gold-edge">
             <div class="p-head">
-              <div class="orb" aria-hidden="true"></div>
               <div>
-                <h3 style="font-size:.92rem;">BRUNO · A.I. CORE</h3>
-                <div class="role"><span class="status-dot"></span>Bruno — partner on the projects, manager of the tools</div>
+                <h3 style="font-size:.92rem;">HEALTH · MENTAL + PHYSICAL</h3>
+                <div class="role"><span class="status-dot"></span>Daily check-in — update it each day</div>
               </div>
+              <span class="tag ok">DAILY</span>
             </div>
-            <p style="margin:0;color:var(--ink-dim);font-weight:500;font-size:.92rem;">You don't run the tools by hand. Bruno watches the boards, works the repos, and brings you only what needs a decision.</p>
-            <p class="mini-head">Bruno is watching</p>
-            <ul class="tight">
-              <li>Ryzen 7 5700X at B&amp;H — $209.00, in stock (Dec 6 check)
-                <span class="when">Next check Wed Dec 9 — you only hear about it if price or stock changes</span></li>
-              <li>NAS prices at B&amp;H — DS223j at $209.99, WD Red Plus 2TB at $154.99
-                <span class="when">Mirrored total $519.97 — currently over the $500 limit</span></li>
-              <li>HC Capital page — live and verified on GitHub Pages
-                <span class="when">Waiting on one thing from you: the SoLo referral link</span></li>
-            </ul>
-            <p class="mini-head">Standing orders</p>
-            <ul class="tight">
-              <li>No CPU purchase until ETHEL's motherboard, BIOS, and graphics card are confirmed</li>
-              <li>Public push for the tools is a future goal — plan gets worked out together, nothing built yet</li>
-            </ul>
+            <p style="margin:0;color:var(--ink-dim);font-weight:500;font-size:.92rem;">How you are doing today, body and mind. Fill it in by hand — it saves into your downloaded copy.</p>
+            <p class="mini-head">Physical</p>
+            <div class="field">
+              <label for="hl-sleep">Sleep</label>
+              <input type="text" id="hl-sleep" placeholder="e.g. 7 hrs" value="" />
+            </div>
+            <div class="field">
+              <label for="hl-steps">Steps / movement</label>
+              <input type="text" id="hl-steps" placeholder="e.g. 8,000 steps · 30 min walk" value="" />
+            </div>
+            <div class="field">
+              <label for="hl-workout">Workout</label>
+              <input type="text" id="hl-workout" placeholder="e.g. rest day · gym · stretch" value="" />
+            </div>
+            <p class="mini-head">Mental</p>
+            <div class="field">
+              <label for="hl-mood">Mood</label>
+              <input type="text" id="hl-mood" placeholder="e.g. good · tired · stressed" value="" />
+            </div>
+            <div class="field">
+              <label for="hl-focus">Focus / stress</label>
+              <input type="text" id="hl-focus" placeholder="e.g. clear · scattered · calm" value="" />
+            </div>
           </div>
 
-          <div class="panel red-edge">
+          <div class="panel">
             <div class="p-head">
               <div>
-                <h3 style="font-size:.92rem;">WAITING ON YOU</h3>
-                <div class="role" style="color:var(--ink-dim);">Open decisions — nothing here moves until you call it</div>
+                <h3 style="font-size:.92rem;">TODAY</h3>
+                <div class="role" style="color:var(--ink-dim);">What matters today — nothing here moves until you call it</div>
               </div>
-              <span class="tag red">4 OPEN</span>
+              <span class="tag">DAY TO DAY</span>
             </div>
-            <ul class="tight decision">
-              <li>Confirm ETHEL's motherboard model <span class="tag red">Blocks CPU buy</span>
-                <span class="when">Needed to check the CPU support list and minimum BIOS for the 5700X</span></li>
-              <li>NAS call: wait for a DS223j price drop, or go DS124 single-bay at $314.98? <span class="tag red">Over budget</span>
-                <span class="when">DS223j mirrored is $519.97 — $19.97 over your limit; DS124 has no mirror option</span></li>
-              <li>Send Bruno the SoLo referral link <span class="tag">HC Capital</span>
-                <span class="when">It goes into the HC Capital flow so borrowers land on the right link</span></li>
-              <li>Work out the public rollout plan for the tools <span class="tag">Future goal</span>
-                <span class="when">The tools are built for public use — the push plan comes later, together</span></li>
-            </ul>
+            <div class="field">
+              <label for="td-focus">Today's focus</label>
+              <input type="text" id="td-focus" placeholder="One thing to get done today" value="" />
+            </div>
+            <div class="field">
+              <label for="td-priority">Top priority</label>
+              <input type="text" id="td-priority" placeholder="The one thing that can't wait" value="" />
+            </div>
+            <div class="field">
+              <label for="td-notes">Notes</label>
+              <input type="text" id="td-notes" placeholder="Anything else for today" value="" />
+            </div>
           </div>
         </div>
         <style>@media (max-width:720px){ .grid-2{ grid-template-columns:1fr !important; } }</style>
@@ -663,7 +673,7 @@
 
           <article class="card" data-name="pjm logger pjm">
             <h3><a href="https://pjm-tool.vercel.app" target="_blank" rel="noopener">PJM Logger v18</a></h3>
-            <p>Your project management space. Connected to this HUD — its data stays behind your PJM sign-in; this panel is the jump-off point and status board.</p>
+            <p>Your project management space. This panel is the jump-off point — open it to work in PJM.</p>
             <div class="links">
               <a href="https://pjm-tool.vercel.app" target="_blank" rel="noopener">Open PJM ↗</a>
             </div>
@@ -680,13 +690,13 @@
             </div>
             <div class="field">
               <label for="nx-pjm">Next step</label>
-              <input type="text" id="nx-pjm" value="Confirm whether the condensed-card redesign rewrite got deployed" />
+              <input type="text" id="nx-pjm" value="" placeholder="Next step" />
             </div>
           </article>
 
           <article class="card gold" data-name="hc capital solo funds hcconnect">
             <h3><a href="https://arkive2025.github.io/hcconnect/" target="_blank" rel="noopener">HC Capital — SoLo Funds Flow</a></h3>
-            <p>Borrower guide for HC Capital Fund: after the waitlist form, guided steps into SoLo Funds and back with the loan-request name. Live as v6.</p>
+            <p>Borrower guide for HC Capital Fund — live page and guide.</p>
             <div class="links">
               <a href="https://arkive2025.github.io/hcconnect/" target="_blank" rel="noopener">Live page ↗</a>
               <a href="https://github.com/ARKIVE2025/hcconnect" target="_blank" rel="noopener">Repo ↗</a>
@@ -705,13 +715,13 @@
             </div>
             <div class="field">
               <label for="nx-hc">Next step</label>
-              <input type="text" id="nx-hc" value="Add the SoLo referral link once provided" />
+              <input type="text" id="nx-hc" value="" placeholder="Next step" />
             </div>
           </article>
 
           <article class="card red" data-name="galaxy dre andre">
             <h3><a href="https://arkive2025.github.io/GALAXY-DRE/" target="_blank" rel="noopener">GALAXY-DRE Ecosystem</a></h3>
-            <p>Andre Go plus the DRE utility line — Workflow, Console, ZIP Tool, Extractor, DRE OS and more. DRE Code runs as its own app behind the gate.</p>
+            <p>DRE utility line — Workflow, Console, ZIP Tool, Extractor, DRE OS and more.</p>
             <div class="links">
               <a href="https://arkive2025.github.io/GALAXY-DRE/" target="_blank" rel="noopener">Ecosystem ↗</a>
               <a href="https://project-9dael.vercel.app/" target="_blank" rel="noopener">DRE Code ↗</a>
@@ -729,13 +739,13 @@
             </div>
             <div class="field">
               <label for="nx-dre">Next step</label>
-              <input type="text" id="nx-dre" value="Decide on the unified-engine idea — one system behind the tools" />
+              <input type="text" id="nx-dre" value="" placeholder="Next step" />
             </div>
           </article>
 
           <article class="card" data-name="ethel pc upgrade ryzen">
             <h3>ETHEL — PC Upgrade</h3>
-            <p>Ryzen 7 3700X · 16GB RAM · 64-bit. Upgrade candidate: Ryzen 7 5700X at $209.00 (B&amp;H, in stock Dec 6). No buy until the board checks pass.</p>
+            <p>Your PC — Ryzen 7 3700X · 16GB RAM · 64-bit.</p>
             <div class="links">
               <a href="https://www.bhphotovideo.com" target="_blank" rel="noopener">B&amp;H ↗</a>
             </div>
@@ -752,13 +762,13 @@
             </div>
             <div class="field">
               <label for="nx-ethel">Next step</label>
-              <input type="text" id="nx-ethel" value="Confirm motherboard, BIOS level, graphics card, and AM4 cooler" />
+              <input type="text" id="nx-ethel" value="" placeholder="Next step" />
             </div>
           </article>
 
           <article class="card" data-name="home nas cloud synology">
             <h3>Home NAS — Cloud Replacement</h3>
-            <p>Replacing the WD personal cloud. Needs 2TB usable, everything in one purchase, under $500, with remote access no vendor can switch off.</p>
+            <p>Home storage — replacing the WD personal cloud.</p>
             <div class="links">
               <a href="https://www.bhphotovideo.com" target="_blank" rel="noopener">B&amp;H ↗</a>
             </div>
@@ -775,13 +785,13 @@
             </div>
             <div class="field">
               <label for="nx-nas">Next step</label>
-              <input type="text" id="nx-nas" value="Watch DS223j for a drop under budget, or settle on the DS124" />
+              <input type="text" id="nx-nas" value="" placeholder="Next step" />
             </div>
           </article>
 
           <article class="card gold" data-name="reprizal partnerships resume">
             <h3>RePrizal</h3>
-            <p>RePrizal AI and the partnership line — resume builder tooling and the work_with_RePrizal collaboration repo.</p>
+            <p>RePrizal AI and the partnership line — resume builder tooling and the collaboration repo.</p>
             <div class="links">
               <a href="https://github.com/ARKIVE2025/RePrizal-Partnerships" target="_blank" rel="noopener">Partnerships ↗</a>
               <a href="https://github.com/ARKIVE2025/work_with_RePrizal" target="_blank" rel="noopener">Collab repo ↗</a>
@@ -799,7 +809,7 @@
             </div>
             <div class="field">
               <label for="nx-rep">Next step</label>
-              <input type="text" id="nx-rep" value="Fold into the public rollout plan when it's worked out" />
+              <input type="text" id="nx-rep" value="" placeholder="Next step" />
             </div>
           </article>
 
@@ -809,20 +819,6 @@
 
     <!-- ============ RIGHT RAIL ============ -->
     <div class="rail">
-      <div class="panel gold-edge">
-        <div class="p-head"><h3>Mission Priority</h3><span class="tag">QUEUE</span></div>
-        <ul class="tight decision" style="font-size:.86rem;">
-          <li>SoLo referral link <span class="tag">HC Capital</span>
-            <span class="when">Unblocks the live borrower flow</span></li>
-          <li>ETHEL motherboard <span class="tag red">Blocks CPU</span>
-            <span class="when">5700X held until confirmed</span></li>
-          <li>NAS budget call <span class="tag red">$19.97 over</span>
-            <span class="when">Wait for drop or pick DS124</span></li>
-          <li>Public rollout plan <span class="tag">Future</span>
-            <span class="when">Worked out together</span></li>
-        </ul>
-      </div>
-
       <div class="panel">
         <div class="p-head"><h3>Live Data Stream</h3><span class="tag ok">FEED</span></div>
         <div class="stream" id="stream"></div>
@@ -834,7 +830,7 @@
         <div class="tel-row"><span class="lab">GIT</span><div class="tel-bar"><i id="telGit"></i></div><span class="val" id="valGit">—</span></div>
         <div class="tel-row gold"><span class="lab">FUND</span><div class="tel-bar gold"><i id="telFund"></i></div><span class="val" id="valFund">—</span></div>
         <div class="tel-row"><span class="lab">SIG</span><div class="tel-bar"><i id="telSig"></i></div><span class="val" id="valSig">—</span></div>
-        <p style="margin:10px 0 0;font-size:.74rem;color:var(--ink-faint);font-family:'Share Tech Mono',monospace;letter-spacing:.08em;">SNAPSHOT · DEC 6 2026 · 12 REPOS TRACKED</p>
+        <p style="margin:10px 0 0;font-size:.74rem;color:var(--ink-faint);font-family:'Share Tech Mono',monospace;letter-spacing:.08em;">SNAPSHOT · DEC 6 2026 · 13 REPOS TRACKED</p>
       </div>
     </div>
 
@@ -844,8 +840,8 @@
   <section aria-label="Repositories" style="margin-top:22px;">
     <div class="sec-head">
       <h2>Repository Matrix</h2>
-      <span class="note">All under ARKIVE2025 · Bruno has read access to every one</span>
-      <span class="count">12 REPOS</span>
+      <span class="note">All under ARKIVE2025</span>
+      <span class="count">13 REPOS</span>
     </div>
     <div class="repo-grid">
       <a class="repo" href="https://github.com/ARKIVE2025/GALAXY-DRE" target="_blank" rel="noopener">
@@ -884,6 +880,9 @@
       <a class="repo" href="https://github.com/ARKIVE2025/FFM" target="_blank" rel="noopener">
         <div class="name">FFM</div><div class="desc">Project repo</div>
         <div class="meta"><span class="pub">● Public</span></div></a>
+      <a class="repo" href="https://github.com/ARKIVE2025/Bruno_Cliff" target="_blank" rel="noopener">
+        <div class="name">Bruno_Cliff</div><div class="desc">This HUD — Big Boss</div>
+        <div class="meta"><span class="pub">● Public</span><span>GitHub Pages</span></div></a>
     </div>
   </section>
 
@@ -891,7 +890,7 @@
   <section aria-label="Quick links to tools" style="margin-top:22px;">
     <div class="sec-head">
       <h2>Quick Access</h2>
-      <span class="note">Straight to the tool if you ever need it — Bruno runs them day to day</span>
+      <span class="note">Straight to the tool if you ever need it</span>
     </div>
     <div class="quick-grid">
       <a class="quick" href="https://pjm-tool.vercel.app" target="_blank" rel="noopener">
@@ -914,15 +913,15 @@
         <span><span class="t">Hustler's Cabin</span><br /><span class="s">By invitation</span></span></a>
       <a class="quick gold" href="https://github.com/ARKIVE2025" target="_blank" rel="noopener">
         <span class="glyph">GH</span>
-        <span><span class="t">GitHub — ARKIVE2025</span><br /><span class="s">All 12 repositories</span></span></a>
+        <span><span class="t">GitHub — ARKIVE2025</span><br /><span class="s">All 13 repositories</span></span></a>
     </div>
   </section>
 
   <!-- ================= COMMAND BAR ================= -->
   <div class="cmd-bar">
-    <span class="cmd-prompt">BRUNO ▷</span>
+    <span class="cmd-prompt">BIG BOSS ▷</span>
     <div class="cmd-input">
-      <input type="text" id="cmdInput" placeholder='Transmit command — try "status", "ethel", "nas", "reprizal", "decisions"...' autocomplete="off" />
+      <input type="text" id="cmdInput" placeholder='Transmit command — try "status", "ethel", "nas", "reprizal", "health"...' autocomplete="off" />
     </div>
     <div class="btn-grp">
       <button class="btn ghost" id="transmitBtn" type="button">▷ Transmit</button>
@@ -932,8 +931,8 @@
   <div class="cmd-response" id="cmdResponse"></div>
 
   <footer>
-    <span class="sig">Work Interface · STARK HUD v2 · Snapshot Sun Dec 6, 2026</span>
-    <span>Prices and statuses are the Dec 6, 2026 snapshot — ask Bruno for a fresh check anytime. Single self-contained HTML: lives on GitHub Pages as-is and installs as a PWA shell on mobile.</span>
+    <span class="sig">Work Interface · BIG BOSS HUD v2 · Snapshot Sun Dec 6, 2026</span>
+    <span>Statuses are the Dec 6, 2026 snapshot. Single self-contained HTML: lives on GitHub Pages as-is and installs as a PWA shell on mobile.</span>
     <span class="saved-note" id="savedNote">Edits captured in download ✓</span>
   </footer>
 </div>
@@ -942,7 +941,7 @@
 <div class="ticker" aria-hidden="true">
   <span class="lab">◆ LIVE FEED</span>
   <div class="track" id="tickerTrack">
-    <span class="ok">● ARC REACTOR OUTPUT NOMINAL</span><span>BRUNO.AI :: MONITORING 12 REPOSITORIES</span><span class="gold">B&amp;H PRICE WATCH :: RYZEN 7 5700X $209.00 IN STOCK</span><span class="cy">GITHUB PAGES :: HCCONNECT v6 LIVE</span><span>DECISION QUEUE :: 4 OPEN ITEMS</span><span class="cy">GALAXY-DRE :: UNIFIED ENGINE UNDER REVIEW</span><span class="gold">NAS BUDGET :: $519.97 vs $500 LIMIT</span><span class="red">ETHEL :: CPU BUY BLOCKED — AWAITING MOTHERBOARD CONFIRM</span><span>REPRIZAL :: ACTIVE — PARTNERSHIPS LINE OPEN</span><span class="cy">PJM LOGGER :: AWAITING REDESIGN DEPLOY CONFIRM</span>
+    <span class="ok">● ARC REACTOR OUTPUT NOMINAL</span><span>BIG BOSS :: MONITORING 13 REPOSITORIES</span><span class="cy">GITHUB PAGES :: HCCONNECT LIVE</span><span class="cy">GALAXY-DRE :: ECOSYSTEM LIVE</span><span>REPRIZAL :: PARTNERSHIPS LINE OPEN</span><span class="cy">PJM LOGGER :: PROJECT SPACE LIVE</span><span class="gold">HEALTH :: DAILY CHECK-IN</span>
   </div>
 </div>
 
@@ -953,16 +952,14 @@
 
   /* ---------- BOOT SEQUENCE ---------- */
   var bootLines = [
-    '<span class="cy">[ 00:00.01 ]</span> STARK INDUSTRIES WORK INTERFACE — BOOT v2.0',
+    '<span class="cy">[ 00:00.01 ]</span> BIG BOSS WORK INTERFACE — BOOT v2.0',
     '<span class="cy">[ 00:00.03 ]</span> INITIALIZING ARC REACTOR.............. <span class="ok">OK</span>',
     '<span class="cy">[ 00:00.05 ]</span> REACTOR OUTPUT ........... <span class="gold">3.16 GW / NOMINAL</span>',
-    '<span class="cy">[ 00:00.07 ]</span> BRUNO A.I. CORE ........... <span class="ok">ONLINE</span>',
-    '<span class="cy">[ 00:00.09 ]</span> GITHUB LINK — ARKIVE2025 .. <span class="ok">12 REPOS SYNCED</span>',
+    '<span class="cy">[ 00:00.07 ]</span> BIG BOSS CORE ........... <span class="ok">ONLINE</span>',
+    '<span class="cy">[ 00:00.09 ]</span> GITHUB LINK — ARKIVE2025 .. <span class="ok">13 REPOS SYNCED</span>',
     '<span class="cy">[ 00:00.11 ]</span> PROJECT BOARDS ............ <span class="ok">06 ACTIVE</span>',
-    '<span class="cy">[ 00:00.13 ]</span> DECISION QUEUE ............ <span class="gold">4 OPEN</span>',
-    '<span class="cy">[ 00:00.15 ]</span> PRICE WATCH — B&amp;H ......... <span class="ok">ARMED</span>',
-    '<span class="cy">[ 00:00.17 ]</span> HUD RENDER LAYER .......... <span class="ok">CALIBRATED</span>',
-    '<span class="cy">[ 00:00.19 ]</span> COMMAND DECK READY — <span class="gold">WELCOME BACK, OPERATOR</span>'
+            '<span class="cy">[ 00:00.17 ]</span> HUD RENDER LAYER .......... <span class="ok">CALIBRATED</span>',
+    '<span class="cy">[ 00:00.17 ]</span> COMMAND DECK READY — <span class="gold">WELCOME BACK, OPERATOR</span>'
   ];
   var boot = document.getElementById('boot');
   var bootLog = document.getElementById('bootLog');
@@ -1073,18 +1070,15 @@
 
   /* ---------- LIVE DATA STREAM ---------- */
   var streamMsgs = [
-    '<span class="cy">[GIT]</span> ARKIVE2025 sync complete · 12 repos',
+    '<span class="cy">[GIT]</span> ARKIVE2025 sync complete · 13 repos',
     '<span class="ok">[ARC]</span> reactor output holding 3.16 GW',
-    '<span class="gold">[B&H]</span> Ryzen 7 5700X · $209.00 · IN STOCK',
-    '<span class="gold">[B&H]</span> DS223j · $209.99 · stock steady',
-    '<span class="cy">[PJM]</span> awaiting redesign deploy confirm',
-    '<span class="ok">[HC]</span> hcconnect v6 live on GitHub Pages',
-    '<span class="red">[ETH]</span> CPU buy blocked · motherboard pending',
-    '<span class="cy">[DRE]</span> unified-engine proposal under review',
+            '<span class="cy">[PJM]</span> project space live',
+    '<span class="ok">[HC]</span> hcconnect live on GitHub Pages',
+        '<span class="cy">[DRE]</span> ecosystem live',
     '<span class="ok">[REP]</span> partnerships line active',
-    '<span class="gold">[BRU]</span> price watch armed · next check Wed Dec 9',
-    '<span class="cy">[SYS]</span> HUD layer calibrated',
-    '<span class="ok">[NET]</span> remote access verified'
+        '<span class="cy">[SYS]</span> HUD layer calibrated',
+    '<span class="ok">[NET]</span> remote access verified',
+    '<span class="gold">[HLT]</span> daily health check-in ready'
   ];
   var streamEl = document.getElementById('stream');
   function pushStream(){
@@ -1112,7 +1106,7 @@
   var transmitBtn = document.getElementById('transmitBtn');
   function transmit(){
     var q = cmdInput.value.trim().toLowerCase();
-    if(!q){ showResponse('Standing by. Awaiting your command, operator.', 'bruno'); return; }
+    if(!q){ showResponse('Standing by. Awaiting your command, operator.', 'boss'); return; }
     // match a project card
     var cards = document.querySelectorAll('#projectGrid .card');
     var hit = null;
@@ -1122,26 +1116,25 @@
       c.classList.remove('highlight');
     });
     if(q === 'status' || q === 'report'){
-      showResponse('Status: 2 projects Active (GALAXY-DRE, RePrizal) · 4 Waiting · 4 decisions open · reactor nominal.', 'bruno');
+      showResponse('Status: 6 project boards · 13 repos synced · reactor nominal.', 'boss');
       return;
     }
-    if(q === 'decisions' || q === 'waiting'){
-      var el = document.querySelector('.panel.red-edge');
-      if(el){ el.scrollIntoView({behavior:'smooth', block:'center'}); el.style.boxShadow='0 0 40px rgba(226,54,54,.4)';
-        setTimeout(function(){ el.style.boxShadow=''; }, 1800); }
-      showResponse('Pulled up the 4 open decisions. ETHEL motherboard is your blocker.', 'bruno');
+    if(q === 'health'){
+      var el = document.querySelector('[aria-label="Health and today"]');
+      if(el){ el.scrollIntoView({behavior:'smooth', block:'center'}); }
+      showResponse('Health check-in is at the top — fill in sleep, steps, mood and workout for today.', 'boss');
       return;
     }
     if(hit){
       hit.classList.remove('highlight'); void hit.offsetWidth; hit.classList.add('highlight');
       hit.scrollIntoView({behavior:'smooth', block:'center'});
-      showResponse('Located: '+hit.querySelector('h3').textContent.trim()+'. Pulled to center stage.', 'bruno');
+      showResponse('Located: '+hit.querySelector('h3').textContent.trim()+'. Pulled to center stage.', 'boss');
     } else {
-      showResponse('Acknowledged: "'+q+'". No matching board found — try "status", "decisions", or a project name like "ethel".', 'bruno');
+      showResponse('Acknowledged: "'+q+'". No matching board found — try "status", "health", or a project name like "ethel".', 'boss');
     }
   }
   function showResponse(msg, cls){
-    cmdResponse.innerHTML = '<span class="'+cls+'">BRUNO ▷</span> '+msg;
+    cmdResponse.innerHTML = '<span class="'+cls+'">BIG BOSS ▷</span> '+msg;
     cmdResponse.classList.add('show');
     clearTimeout(showResponse._t);
     showResponse._t = setTimeout(function(){ cmdResponse.classList.remove('show'); }, 6000);
@@ -1185,7 +1178,7 @@
     var blob = new Blob([html], { type:'text/html' });
     var a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'work-interface-stark.html';
+    a.download = 'big-boss-hud.html';
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
     var note = document.getElementById('savedNote');
@@ -1195,13 +1188,13 @@
 })();
 </script>
 
-<!-- Bruno connectivity: machine-readable state. Bruno reads and updates this block. -->
-<script type="application/json" id="bruno-state">
+<!-- HUD connectivity: machine-readable state. Cliff reads and updates this block. -->
+<script type="application/json" id="hud-state">
 {
-  "hud": "STARK // Work Interface \u2014 Command Deck",
-  "manager": "Bruno (Muse)",
+  "hud": "BIG BOSS // Work Interface — Command Deck",
+  "manager": "Cliff (Muse)",
   "owner": "ARKIVE2025",
-  "version": 1,
+  "version": 2,
   "lastSynced": "2026-12-06",
   "repos": [
     {
@@ -1263,54 +1256,47 @@
       "name": "FFM",
       "url": "https://github.com/ARKIVE2025/FFM",
       "description": "Fintech"
+    },
+    {
+      "name": "Bruno_Cliff",
+      "url": "https://github.com/ARKIVE2025/Bruno_Cliff",
+      "description": "This HUD — Big Boss"
     }
   ],
   "projects": [
     {
       "name": "HC Capital / SoLo Funds",
-      "status": "Live page at arkive2025.github.io/hcconnect",
-      "next": "Paste in the SoLo referral link (still missing)"
+      "status": "",
+      "next": ""
     },
     {
       "name": "GALAXY-DRE tools / DRE Code + NWA",
-      "status": "Editor and agent pipeline verified; AI blocked with no API key",
-      "next": "Pick free local model on ETHEL or a free Gemini key"
+      "status": "",
+      "next": ""
     },
     {
       "name": "PJM Logger",
-      "status": "Connected by link (pjm-tool.vercel.app); condensed-card redesign mockup done",
-      "next": "Confirm whether the Claude rewrite was deployed"
+      "status": "",
+      "next": ""
     },
     {
       "name": "ETHEL PC upgrade",
-      "status": "Ryzen 7 5700X $209 at B&H, in stock; fit unconfirmed",
-      "next": "Confirm motherboard, BIOS, graphics card, cooler before any buy"
+      "status": "",
+      "next": ""
     },
     {
       "name": "NAS cloud replacement",
-      "status": "DS223j mirrored $519.97 (over $500 limit); single $364.98; DS124 setup $314.98, no mirror",
-      "next": "Pick single-drive, mirrored, or DS124"
+      "status": "",
+      "next": ""
     },
     {
       "name": "Browser game making",
-      "status": "Rosebud vs Seele vs Gamuki compared; no pick yet",
-      "next": "Pick a route or run a free prototype first"
+      "status": "",
+      "next": ""
     }
   ],
-  "decisionsWaiting": [
-    "NAS: single-drive vs mirrored vs DS124",
-    "ETHEL: motherboard model and BIOS version",
-    "HC Capital: exact SoLo referral link",
-    "DRE Code/NWA: local model on ETHEL or free Gemini key",
-    "Game making: Rosebud, Seele, Gamuki, or free route"
-  ],
-  "watches": [
-    {
-      "item": "Ryzen 7 5700X at B&H",
-      "when": "2026-12-09 morning",
-      "rule": "Report only if price or stock changes from $209.00 in stock"
-    }
-  ],
+  "decisionsWaiting": [],
+  "watches": [],
   "links": {
     "pjmLogger": "https://pjm-tool.vercel.app",
     "hcCapital": "https://arkive2025.github.io/hcconnect/",
@@ -1318,6 +1304,13 @@
     "galaxyDre": "https://arkive2025.github.io/GALAXY-DRE/",
     "dreCodeApp": "https://project-9dael.vercel.app/",
     "github": "https://github.com/ARKIVE2025"
+  },
+  "health": {
+    "sleep": "",
+    "steps": "",
+    "workout": "",
+    "mood": "",
+    "focus": ""
   }
 }
 </script>
