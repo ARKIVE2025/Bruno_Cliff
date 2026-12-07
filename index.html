@@ -574,21 +574,33 @@
         <div class="tel-row"><span class="lab">NET</span><div class="tel-bar"><i id="telNet"></i></div><span class="val" id="valNet">—</span></div>
       </div>
 
-      <div class="panel">
-        <div class="p-head"><h3>Tactical Radar</h3><span class="tag">SCAN</span></div>
-        <div class="radar-wrap">
-          <div class="radar" aria-hidden="true">
-            <div class="cross"></div>
-            <div class="sweep"></div>
-            <div class="blip" style="left:62%;top:38%"></div>
-            <div class="blip gold" style="left:38%;top:58%"></div>
-            <div class="blip" style="left:55%;top:72%"></div>
-            <div class="blip red" style="left:30%;top:30%"></div>
-            <div class="blip gold" style="left:72%;top:62%"></div>
-            <div class="blip" style="left:48%;top:45%"></div>
+      <div class="panel gold-edge">
+        <div class="p-head"><h3>Health Check</h3><span class="tag ok">DAILY</span></div>
+        <p class="mini-head" style="margin-top:0;">Blood pressure</p>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <div class="field" style="flex:1;margin:0;">
+            <label for="bp-sys">Top (sys)</label>
+            <input type="text" id="bp-sys" inputmode="numeric" placeholder="120" value="" />
+          </div>
+          <span style="color:var(--ink-faint);font-size:1.2rem;padding-top:18px;">/</span>
+          <div class="field" style="flex:1;margin:0;">
+            <label for="bp-dia">Bottom (dia)</label>
+            <input type="text" id="bp-dia" inputmode="numeric" placeholder="80" value="" />
           </div>
         </div>
-        <p style="margin:8px 0 0;font-size:.78rem;color:var(--ink-faint);font-family:'Share Tech Mono',monospace;text-align:center;letter-spacing:.1em;">6 SIGNALS · 4 ACTIVE</p>
+        <p style="margin:6px 0 0;font-size:.74rem;color:var(--ink-faint);font-family:'Share Tech Mono',monospace;letter-spacing:.06em;">GENERAL GUIDE: UNDER 120/80 IS NORMAL · 120–129 / UNDER 80 IS ELEVATED</p>
+        <p class="mini-head">Water intake</p>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button class="btn ghost" id="waterMinus" type="button" style="min-width:2.6rem;">−</button>
+          <div class="field" style="flex:1;margin:0;">
+            <label for="water-glasses">Glasses today (8 oz each)</label>
+            <input type="number" id="water-glasses" min="0" max="16" step="1" value="0" />
+          </div>
+          <button class="btn" id="waterPlus" type="button" style="min-width:2.6rem;">+ 1</button>
+        </div>
+        <div class="tel-bar" style="margin-top:10px;"><i id="waterBar" style="width:0%"></i></div>
+        <p style="margin:6px 0 0;font-size:.78rem;color:var(--ink-dim);font-weight:600;"><span id="waterText">0 of 8 glasses</span> · goal 8 a day</p>
+        <p style="margin:6px 0 0;font-size:.74rem;color:var(--ink-faint);font-family:'Share Tech Mono',monospace;letter-spacing:.06em;">TAP +1 EACH TIME YOU FINISH A GLASS · SAVES IN YOUR DOWNLOAD</p>
       </div>
 
       <div class="panel">
@@ -1142,6 +1154,24 @@
   transmitBtn.addEventListener('click', transmit);
   cmdInput.addEventListener('keydown', function(e){ if(e.key==='Enter'){ transmit(); } });
 
+  /* ---------- WATER COUNTER ---------- */
+  var waterInput = document.getElementById('water-glasses');
+  var waterBar = document.getElementById('waterBar');
+  var waterText = document.getElementById('waterText');
+  function syncWater(){
+    var n = Math.max(0, Math.min(16, parseInt(waterInput.value, 10) || 0));
+    waterInput.value = n;
+    var pct = Math.min(100, Math.round(n / 8 * 100));
+    if(waterBar) waterBar.style.width = pct + '%';
+    if(waterText) waterText.textContent = n + ' of 8 glasses';
+  }
+  var waterPlus = document.getElementById('waterPlus');
+  var waterMinus = document.getElementById('waterMinus');
+  if(waterPlus) waterPlus.addEventListener('click', function(){ waterInput.value = (parseInt(waterInput.value, 10) || 0) + 1; syncWater(); });
+  if(waterMinus) waterMinus.addEventListener('click', function(){ waterInput.value = (parseInt(waterInput.value, 10) || 0) - 1; syncWater(); });
+  if(waterInput) waterInput.addEventListener('change', syncWater);
+  syncWater();
+
   /* ---------- DOWNLOAD (edits baked in) ---------- */
   document.getElementById('downloadBtn').addEventListener('click', function(){
     // clear boot overlay + response state from the clone
@@ -1194,7 +1224,7 @@
   "hud": "BIG BOSS // Work Interface — Command Deck",
   "manager": "Cliff (Muse)",
   "owner": "ARKIVE2025",
-  "version": 2,
+  "version": 3,
   "lastSynced": "2026-12-06",
   "repos": [
     {
@@ -1310,7 +1340,9 @@
     "steps": "",
     "workout": "",
     "mood": "",
-    "focus": ""
+    "focus": "",
+    "bp": "",
+    "waterGlasses": 0
   }
 }
 </script>
