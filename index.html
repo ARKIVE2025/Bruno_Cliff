@@ -600,7 +600,7 @@
         </div>
         <div class="tel-bar" style="margin-top:10px;"><i id="waterBar" style="width:0%"></i></div>
         <p style="margin:6px 0 0;font-size:.78rem;color:var(--ink-dim);font-weight:600;"><span id="waterText">0 of 8 glasses</span> · goal 8 a day</p>
-        <p style="margin:6px 0 0;font-size:.74rem;color:var(--ink-faint);font-family:'Share Tech Mono',monospace;letter-spacing:.06em;">TAP +1 EACH TIME YOU FINISH A GLASS · SAVES IN YOUR DOWNLOAD</p>
+        <p style="margin:6px 0 0;font-size:.74rem;color:var(--ink-faint);font-family:'Share Tech Mono',monospace;letter-spacing:.06em;">TAP +1 EACH TIME YOU FINISH A GLASS · AUTO-SAVES ON THIS DEVICE</p>
       </div>
 
       <div class="panel">
@@ -624,7 +624,7 @@
               </div>
               <span class="tag ok">DAILY</span>
             </div>
-            <p style="margin:0;color:var(--ink-dim);font-weight:500;font-size:.92rem;">How you are doing today, body and mind. Fill it in by hand — it saves into your downloaded copy.</p>
+            <p style="margin:0;color:var(--ink-dim);font-weight:500;font-size:.92rem;">How you are doing today, body and mind. Fill it in by hand — it auto-saves on this device.</p>
             <p class="mini-head">Physical</p>
             <div class="field">
               <label for="hl-sleep">Sleep</label>
@@ -945,7 +945,7 @@
   <footer>
     <span class="sig">Work Interface · BIG BOSS HUD v2 · Snapshot Sun Dec 6, 2026</span>
     <span>Statuses are the Dec 6, 2026 snapshot. Single self-contained HTML: lives on GitHub Pages as-is and installs as a PWA shell on mobile.</span>
-    <span class="saved-note" id="savedNote">Edits captured in download ✓</span>
+    <span class="saved-note" id="savedNote">Auto-saved ✓</span>
   </footer>
 </div>
 
@@ -960,6 +960,45 @@
 <script>
 (function(){
   "use strict";
+
+  /* ---------- AUTO-SAVE (this device only) ---------- */
+  /* GitHub Pages is static — there is no server to save to. So the HUD
+     now saves every field into this browser's local storage as you type,
+     and restores it when you come back. Download is only a backup / a way
+     to move your data to another device. */
+  var SAVE_KEY = 'bigboss-hud-v3';
+  function loadSaved(){
+    try{
+      var saved = JSON.parse(localStorage.getItem(SAVE_KEY) || '{}');
+      Object.keys(saved).forEach(function(id){
+        var el = document.getElementById(id);
+        if(el) el.value = saved[id];
+      });
+    }catch(e){}
+  }
+  function saveAll(){
+    try{
+      var out = {};
+      document.querySelectorAll('input, select, textarea').forEach(function(el){
+        if(el.id) out[el.id] = el.value;
+      });
+      localStorage.setItem(SAVE_KEY, JSON.stringify(out));
+      var note = document.getElementById('savedNote');
+      if(note){
+        note.textContent = 'Auto-saved ✓';
+        note.classList.add('show');
+        clearTimeout(saveAll._t);
+        saveAll._t = setTimeout(function(){ note.classList.remove('show'); }, 1500);
+      }
+    }catch(e){}
+  }
+  loadSaved();
+  document.addEventListener('input', function(e){
+    if(e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.target.tagName === 'TEXTAREA')) saveAll();
+  });
+  document.addEventListener('change', function(e){
+    if(e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.target.tagName === 'TEXTAREA')) saveAll();
+  });
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- BOOT SEQUENCE ---------- */
@@ -1224,7 +1263,7 @@
   "hud": "BIG BOSS // Work Interface — Command Deck",
   "manager": "Cliff (Muse)",
   "owner": "ARKIVE2025",
-  "version": 3,
+  "version": 4,
   "lastSynced": "2026-12-06",
   "repos": [
     {
@@ -1343,7 +1382,8 @@
     "focus": "",
     "bp": "",
     "waterGlasses": 0
-  }
+  },
+  "autosave": "localStorage key bigboss-hud-v3 — this device/browser only; Download HUD is the backup / move-to-another-device copy"
 }
 </script>
 <script>
