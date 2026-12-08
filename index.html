@@ -892,9 +892,6 @@
       <a class="quick" href="https://arkive2025.github.io/Hustlers-Ambition/" target="_blank" rel="noopener">
         <span class="glyph">HA</span>
         <span><span class="t">Hustler's Cabin</span><br /><span class="s">By invitation</span></span></a>
-      <a class="quick" href="https://arkive2025.github.io/FFM/" target="_blank" rel="noopener">
-        <span class="glyph">FFM</span>
-        <span><span class="t">FFM</span><br /><span class="s">Finance</span></span></a>
       <a class="quick gold" href="https://github.com/ARKIVE2025" target="_blank" rel="noopener">
         <span class="glyph">GH</span>
         <span><span class="t">GitHub — ARKIVE2025</span><br /><span class="s">All 13 repositories</span></span></a>
@@ -905,7 +902,7 @@
   <div class="cmd-bar">
     <span class="cmd-prompt">BIG BOSS ▷</span>
     <div class="cmd-input">
-      <input type="text" id="cmdInput" placeholder='Transmit command — try "status", "ethel", "nas", "reprizal", "health"...' autocomplete="off" />
+      <input type="text" id="cmdInput" placeholder='Ask Bruno anything — or try "status", "ethel", "health"...' autocomplete="off" />
     </div>
     <div class="btn-grp">
       <button class="btn ghost" id="transmitBtn" type="button">▷ Transmit</button>
@@ -913,6 +910,7 @@
     </div>
   </div>
   <div class="cmd-response" id="cmdResponse"></div>
+  <div id="asksPanel" style="display:none;margin-top:10px;"></div>
 
   <footer>
     <span class="sig">Work Interface · BIG BOSS HUD v2 · Snapshot Sun Dec 6, 2026</span>
@@ -1113,12 +1111,69 @@
     sel.addEventListener('change', sync); sync();
   });
 
+  /* ---------- ASKS FOR BRUNO (saved on this device) ---------- */
+  /* Anything typed in the transmission slot that is not a quick command
+     is saved here as an ask for Bruno. Asks persist in local storage and
+     are baked into the hud-state block when the HUD is downloaded, so the
+     downloaded file carries them to Bruno. */
+  var ASKS_KEY = 'bigboss-hud-asks-v1';
+  var hudAsks = [];
+  try{ hudAsks = JSON.parse(localStorage.getItem(ASKS_KEY) || '[]'); }catch(e){ hudAsks = []; }
+  if(!hudAsks.length){
+    try{
+      var seed = JSON.parse(document.getElementById('hud-state').textContent);
+      if(seed && Array.isArray(seed.asks)) hudAsks = seed.asks;
+    }catch(e){}
+  }
+  function persistAsks(){
+    try{ localStorage.setItem(ASKS_KEY, JSON.stringify(hudAsks)); }catch(e){}
+    renderAsks();
+  }
+  function renderAsks(){
+    var panel = document.getElementById('asksPanel');
+    if(!panel) return;
+    panel.innerHTML = '';
+    if(!hudAsks.length){ panel.style.display = 'none'; return; }
+    panel.style.display = 'block';
+    var head = document.createElement('p');
+    head.className = 'mini-head';
+    head.style.marginTop = '0';
+    head.textContent = 'Asks waiting for Bruno (' + hudAsks.length + ')';
+    panel.appendChild(head);
+    hudAsks.forEach(function(ask, i){
+      var row = document.createElement('div');
+      row.style.cssText = 'display:flex;gap:8px;align-items:flex-start;margin:6px 0;';
+      var txt = document.createElement('div');
+      txt.style.cssText = 'flex:1;color:var(--ink);font-size:.92rem;line-height:1.45;';
+      var when = document.createElement('span');
+      when.style.cssText = "color:var(--ink-faint);font-family:'Share Tech Mono',monospace;font-size:.72rem;letter-spacing:.06em;margin-right:8px;";
+      when.textContent = ask.at || '';
+      txt.appendChild(when);
+      txt.appendChild(document.createTextNode(ask.text));
+      var del = document.createElement('button');
+      del.className = 'btn ghost';
+      del.type = 'button';
+      del.textContent = '✕';
+      del.title = 'Remove this ask';
+      del.addEventListener('click', function(){ hudAsks.splice(i, 1); persistAsks(); });
+      row.appendChild(txt);
+      row.appendChild(del);
+      panel.appendChild(row);
+    });
+    var note = document.createElement('p');
+    note.style.cssText = "margin:8px 0 0;font-size:.74rem;color:var(--ink-faint);font-family:'Share Tech Mono',monospace;letter-spacing:.06em;";
+    note.textContent = 'SAVED ON THIS DEVICE · DOWNLOAD HUD BAKES ASKS INTO THE FILE FOR BRUNO';
+    panel.appendChild(note);
+  }
+  renderAsks();
+
   /* ---------- COMMAND BAR ---------- */
   var cmdInput = document.getElementById('cmdInput');
   var cmdResponse = document.getElementById('cmdResponse');
   var transmitBtn = document.getElementById('transmitBtn');
   function transmit(){
-    var q = cmdInput.value.trim().toLowerCase();
+    var raw = cmdInput.value.trim();
+    var q = raw.toLowerCase();
     if(!q){ showResponse('Standing by. Awaiting your command, operator.', 'boss'); return; }
     // match a project card
     var cards = document.querySelectorAll('#projectGrid .card');
@@ -1138,12 +1193,17 @@
       showResponse('Men\'s health facts are at the top, and your blood pressure and water tracker is in the left rail.', 'boss');
       return;
     }
-    if(hit){
+    if(hit && q.split(/\s+/).length <= 2){
       hit.classList.remove('highlight'); void hit.offsetWidth; hit.classList.add('highlight');
       hit.scrollIntoView({behavior:'smooth', block:'center'});
       showResponse('Located: '+hit.querySelector('h3').textContent.trim()+'. Pulled to center stage.', 'boss');
     } else {
-      showResponse('Acknowledged: "'+q+'". No matching board found — try "status", "health", or a project name like "ethel".', 'boss');
+      var d = new Date();
+      hudAsks.push({ text: raw, at: (d.getMonth()+1) + '/' + d.getDate() + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) });
+      persistAsks();
+      cmdInput.value = '';
+      saveAll();
+      showResponse('Saved for Bruno — ' + hudAsks.length + (hudAsks.length === 1 ? ' ask' : ' asks') + ' waiting. Download HUD bakes them into the file for him.', 'boss');
     }
   }
   function showResponse(msg, cls){
@@ -1199,6 +1259,16 @@
     if(cBoot){ cBoot.classList.remove('done'); cBoot.style.display=''; }
     var cLog = clone.querySelector('#bootLog'); if(cLog) cLog.innerHTML = '';
     var cResp = clone.querySelector('#cmdResponse'); if(cResp) cResp.classList.remove('show');
+    // bake asks into the hud-state block so the file carries them to Bruno
+    var cState = clone.querySelector('#hud-state');
+    if(cState){
+      try{
+        var st = JSON.parse(cState.textContent);
+        st.asks = hudAsks;
+        st.lastSynced = todayStr();
+        cState.textContent = '\n' + JSON.stringify(st, null, 2) + '\n';
+      }catch(e){}
+    }
     // clear dynamic stream/ticker so they refill cleanly
     var cStream = clone.querySelector('#stream'); if(cStream) cStream.innerHTML = '';
 
@@ -1325,13 +1395,13 @@
       "next": ""
     }
   ],
+  "asks": [],
   "decisionsWaiting": [],
   "watches": [],
   "links": {
     "pjmLogger": "https://pjm-tool.vercel.app",
     "hcCapital": "https://arkive2025.github.io/hcconnect/",
     "hustlersAmbition": "https://arkive2025.github.io/Hustlers-Ambition/",
-    "ffm": "https://arkive2025.github.io/FFM/",
     "galaxyDre": "https://arkive2025.github.io/GALAXY-DRE/",
     "dreCodeApp": "https://project-9dael.vercel.app/",
     "github": "https://github.com/ARKIVE2025"
