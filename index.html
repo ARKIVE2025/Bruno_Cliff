@@ -1,7 +1,7 @@
 <!doctype html>
 <!--
   BIG BOSS // Work Interface — Command Deck
-  D.L.'s personal day-to-day HUD. Managed by Cliff (Muse).
+  D.L.'s personal day-to-day HUD. Managed by Bruno (Muse).
   The <script id="hud-state"> JSON block near the end of
   this file is the machine-readable source of truth for repos and projects.
   When updating this HUD, edit that block AND the
@@ -1118,8 +1118,9 @@
      downloaded file carries them to Bruno. */
   var ASKS_KEY = 'bigboss-hud-asks-v1';
   var hudAsks = [];
-  try{ hudAsks = JSON.parse(localStorage.getItem(ASKS_KEY) || '[]'); }catch(e){ hudAsks = []; }
-  if(!hudAsks.length){
+  var savedAsks = null;
+  try{ savedAsks = localStorage.getItem(ASKS_KEY); hudAsks = JSON.parse(savedAsks || '[]'); }catch(e){ hudAsks = []; }
+  if(savedAsks === null){
     try{
       var seed = JSON.parse(document.getElementById('hud-state').textContent);
       if(seed && Array.isArray(seed.asks)) hudAsks = seed.asks;
@@ -1288,14 +1289,14 @@
 })();
 </script>
 
-<!-- HUD connectivity: machine-readable state. Cliff reads and updates this block. -->
+<!-- HUD connectivity: machine-readable state. Bruno reads and updates this block. -->
 <script type="application/json" id="hud-state">
 {
   "hud": "BIG BOSS // Work Interface — Command Deck",
-  "manager": "Cliff (Muse)",
+  "manager": "Bruno (Muse)",
   "owner": "ARKIVE2025",
-  "version": 4,
-  "lastSynced": "2026-12-06",
+  "version": 5,
+  "lastSynced": "2026-12-08",
   "repos": [
     {
       "name": "GALAXY-DRE",
@@ -1366,38 +1367,49 @@
   "projects": [
     {
       "name": "HC Capital / SoLo Funds",
-      "status": "",
-      "next": ""
+      "status": "Waiting — live borrower page at hcconnect",
+      "next": "Add the SoLo referral link when provided"
     },
     {
       "name": "GALAXY-DRE tools / DRE Code + NWA",
-      "status": "",
-      "next": ""
+      "status": "Active — tools live; DRE Code/NWA AI blocked without a key or local model",
+      "next": "Pick which tool leads the public push"
     },
     {
       "name": "PJM Logger",
-      "status": "",
-      "next": ""
+      "status": "Waiting — condensed-card redesign exported for rewrite",
+      "next": "Confirm whether the rewrite is deployed"
     },
     {
       "name": "ETHEL PC upgrade",
-      "status": "",
-      "next": ""
+      "status": "Waiting — Ryzen 7 5700X candidate, fit unconfirmed",
+      "next": "Confirm motherboard, BIOS, graphics card and cooler"
     },
     {
       "name": "NAS cloud replacement",
-      "status": "",
-      "next": ""
+      "status": "Waiting — 2TB, under $500, vendor-independent remote access",
+      "next": "Pick single-drive vs mirrored setup"
     },
     {
       "name": "Browser game making",
-      "status": "",
-      "next": ""
+      "status": "Waiting — Rosebud favored for browser, Seele for 3D engine export",
+      "next": "Pick a game idea and route"
     }
   ],
   "asks": [],
-  "decisionsWaiting": [],
-  "watches": [],
+  "decisionsWaiting": [
+    "Which tool leads the public push",
+    "ETHEL motherboard / BIOS / graphics card details",
+    "NAS single-drive vs mirrored pick",
+    "SoLo referral link for the HC Capital page"
+  ],
+  "watches": [
+    {
+      "what": "Ryzen 7 5700X price/stock at B&H",
+      "when": "2026-12-09 morning",
+      "note": "Notify only if changed from $209.00 in stock (2026-12-06 check)"
+    }
+  ],
   "links": {
     "pjmLogger": "https://pjm-tool.vercel.app",
     "hcCapital": "https://arkive2025.github.io/hcconnect/",
@@ -1407,13 +1419,9 @@
     "github": "https://github.com/ARKIVE2025"
   },
   "health": {
-    "sleep": "",
-    "steps": "",
-    "workout": "",
-    "mood": "",
-    "focus": "",
     "bp": "",
-    "waterGlasses": 0
+    "waterGlasses": 0,
+    "note": "BP and water live on the device only; rotating men's health facts replaced the old check-in fields on 2026-12-08"
   },
   "autosave": "localStorage key bigboss-hud-v3 — this device/browser only; Download HUD is the backup / move-to-another-device copy"
 }
