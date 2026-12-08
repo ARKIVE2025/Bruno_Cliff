@@ -678,7 +678,7 @@
       <section aria-label="Projects">
         <div class="sec-head">
           <h2>Projects</h2>
-          <span class="note">Status and next step are editable — they save into your downloaded copy.</span>
+          <span class="note">Status and next step are editable — they auto-save on this device.</span>
           <span class="count">06 ACTIVE BOARDS</span>
         </div>
         <div class="holo-grid" id="projectGrid">
@@ -967,13 +967,19 @@
      and restores it when you come back. Download is only a backup / a way
      to move your data to another device. */
   var SAVE_KEY = 'bigboss-hud-v3';
+  var DAILY_IDS = ['bp-sys','bp-dia','water-glasses','hl-sleep','hl-steps','hl-workout','hl-mood','hl-focus','td-focus','td-priority','td-notes'];
+  function todayStr(){ var d = new Date(); return d.getFullYear() + '-' + (d.getMonth()+1) + '-' + d.getDate(); }
   function loadSaved(){
     try{
       var saved = JSON.parse(localStorage.getItem(SAVE_KEY) || '{}');
+      var staleDay = saved.__date && saved.__date !== todayStr();
       Object.keys(saved).forEach(function(id){
+        if(id === '__date') return;
+        if(staleDay && DAILY_IDS.indexOf(id) !== -1) return;
         var el = document.getElementById(id);
         if(el) el.value = saved[id];
       });
+      if(staleDay) saveAll();
     }catch(e){}
   }
   function saveAll(){
@@ -982,6 +988,7 @@
       document.querySelectorAll('input, select, textarea').forEach(function(el){
         if(el.id) out[el.id] = el.value;
       });
+      out.__date = todayStr();
       localStorage.setItem(SAVE_KEY, JSON.stringify(out));
       var note = document.getElementById('savedNote');
       if(note){
@@ -1206,8 +1213,8 @@
   }
   var waterPlus = document.getElementById('waterPlus');
   var waterMinus = document.getElementById('waterMinus');
-  if(waterPlus) waterPlus.addEventListener('click', function(){ waterInput.value = (parseInt(waterInput.value, 10) || 0) + 1; syncWater(); });
-  if(waterMinus) waterMinus.addEventListener('click', function(){ waterInput.value = (parseInt(waterInput.value, 10) || 0) - 1; syncWater(); });
+  if(waterPlus) waterPlus.addEventListener('click', function(){ waterInput.value = (parseInt(waterInput.value, 10) || 0) + 1; syncWater(); saveAll(); });
+  if(waterMinus) waterMinus.addEventListener('click', function(){ waterInput.value = (parseInt(waterInput.value, 10) || 0) - 1; syncWater(); saveAll(); });
   if(waterInput) waterInput.addEventListener('change', syncWater);
   syncWater();
 
